@@ -1,0 +1,1089 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>Sinergix · Estrategia del Canal Digital</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&family=DM+Mono:ital,wght@0,400;0,500;1,400&display=swap');
+
+:root {
+  --bg:        #0F0F11;
+  --bg2:       #141416;
+  --card:      #1A1A1C;
+  --card2:     #202022;
+  --line:      rgba(255,255,255,0.07);
+  --orange:    #FF914D;
+  --orange-bg: rgba(255,145,77,0.10);
+  --orange-bd: rgba(255,145,77,0.28);
+  --white:     #FFFFFF;
+  --muted:     #8A8680;
+  --text:      #D4D1CC;
+  --green:     #22C55E;
+  --green-bg:  rgba(34,197,94,0.09);
+  --green-bd:  rgba(34,197,94,0.22);
+  --red:       #EF4444;
+  --red-bg:    rgba(239,68,68,0.08);
+  --red-bd:    rgba(239,68,68,0.22);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 300;
+  font-size: 15px;
+  line-height: 1.7;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ─── TOPBAR ─── */
+.topbar {
+  position: sticky; top: 0; z-index: 200;
+  background: rgba(15,15,17,0.94);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--line);
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 11px 18px;
+}
+.tb-brand { font-family: 'DM Sans', sans-serif; font-weight: 500; font-size: 14px; }
+.tb-brand b { color: var(--orange); font-weight: 500; }
+.tb-right { font-family: 'DM Mono', monospace; font-size: 10px; color: var(--muted); text-align: right; line-height: 1.5; }
+
+/* ─── HERO ─── */
+.hero {
+  padding: 44px 18px 36px;
+  border-bottom: 1px solid var(--line);
+  position: relative; overflow: hidden;
+}
+.hero::after {
+  content: '';
+  position: absolute; top: -80px; right: -60px;
+  width: 280px; height: 280px;
+  background: radial-gradient(circle, rgba(255,145,77,0.13) 0%, transparent 68%);
+  pointer-events: none;
+}
+.hero-tag {
+  display: inline-block;
+  font-family: 'DM Mono', monospace; font-size: 9px;
+  color: var(--orange); letter-spacing: .14em; text-transform: uppercase;
+  border: 1px solid var(--orange-bd); background: var(--orange-bg);
+  border-radius: 3px; padding: 4px 10px; margin-bottom: 18px;
+}
+.hero h1 {
+  font-family: 'Syne', sans-serif; font-weight: 800;
+  font-size: clamp(30px, 9vw, 42px);
+  line-height: 1.05; letter-spacing: -.025em;
+  color: var(--white); margin-bottom: 10px;
+}
+.hero h1 span { color: var(--orange); }
+.hero-sub {
+  font-size: 14px; color: var(--muted); font-style: italic; margin-bottom: 22px;
+}
+.hero-stats {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 24px;
+}
+.hero-stat {
+  background: var(--card); border: 1px solid var(--line);
+  border-top: 2px solid var(--orange);
+  border-radius: 4px; padding: 12px 10px; text-align: center;
+}
+.hero-stat-val {
+  font-family: 'Syne', sans-serif; font-weight: 800;
+  font-size: 20px; color: var(--orange); line-height: 1; margin-bottom: 4px;
+}
+.hero-stat-lbl { font-family: 'DM Mono', monospace; font-size: 9px; color: var(--muted); line-height: 1.4; }
+
+/* ─── NAV ─── */
+.nav {
+  padding: 16px 18px;
+  border-bottom: 1px solid var(--line);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.nav::-webkit-scrollbar { display: none; }
+.nav-label { font-family: 'DM Mono', monospace; font-size: 9px; color: var(--muted); letter-spacing: .12em; text-transform: uppercase; margin-bottom: 10px; }
+.nav-pills { display: flex; gap: 6px; }
+.nav-pill {
+  font-family: 'DM Mono', monospace; font-size: 10px;
+  color: var(--muted); background: var(--card); border: 1px solid var(--line);
+  border-radius: 3px; padding: 5px 11px; text-decoration: none;
+  white-space: nowrap; transition: color .15s, border-color .15s;
+  flex-shrink: 0;
+}
+.nav-pill:hover, .nav-pill:active { color: var(--orange); border-color: var(--orange-bd); }
+
+/* ─── SECTION ─── */
+.section { border-bottom: 1px solid var(--line); }
+.section-header {
+  padding: 22px 18px 0;
+  cursor: pointer; user-select: none; -webkit-user-select: none;
+}
+.section-hd-row {
+  display: flex; align-items: flex-start; justify-content: space-between; gap: 10px;
+}
+.section-num {
+  font-family: 'DM Mono', monospace; font-size: 9px;
+  color: var(--orange); letter-spacing: .12em; text-transform: uppercase;
+  margin-bottom: 4px; flex-shrink: 0; padding-top: 3px;
+}
+.section-chevron {
+  color: var(--muted); font-size: 14px; flex-shrink: 0;
+  transition: transform .25s ease; margin-top: 2px;
+}
+.section.open .section-chevron { transform: rotate(180deg); }
+.section-title {
+  font-family: 'Syne', sans-serif; font-weight: 700;
+  font-size: 17px; line-height: 1.2; color: var(--white);
+  letter-spacing: -.01em; flex: 1;
+}
+.section-header { padding-bottom: 16px; }
+
+/* ─── COLLAPSIBLE BODY ─── */
+.section-body { overflow: hidden; max-height: 0; transition: max-height .38s cubic-bezier(.4,0,.2,1); }
+.section.open .section-body { max-height: 99999px; }
+.section-inner { padding: 2px 18px 30px; }
+
+/* ─── BLOCK LABEL ─── */
+.blk-lbl {
+  font-family: 'DM Mono', monospace; font-size: 9px; letter-spacing: .13em;
+  text-transform: uppercase; color: var(--orange);
+  padding-bottom: 6px; border-bottom: 1px solid var(--orange-bd);
+  margin-bottom: 10px; margin-top: 20px;
+}
+.blk-lbl:first-child { margin-top: 0; }
+
+/* ─── PROSE ─── */
+.prose { font-size: 14.5px; color: var(--text); line-height: 1.72; font-weight: 300; }
+.prose p { margin-bottom: 12px; }
+.prose p:last-child { margin-bottom: 0; }
+.prose strong { color: var(--white); font-weight: 500; }
+.prose em { color: var(--orange); font-style: normal; }
+
+/* ─── DIVIDER ─── */
+.div { height: 1px; background: var(--line); margin: 20px 0; }
+
+/* ─── HIGHLIGHT SENTENCE ─── */
+.highlight {
+  font-family: 'DM Sans', sans-serif; font-weight: 500;
+  font-size: 15px; color: var(--white); line-height: 1.55;
+  border-left: 3px solid var(--orange);
+  padding: 10px 14px; background: var(--orange-bg);
+  margin-bottom: 16px;
+}
+
+/* ─── LIST ─── */
+.lst { list-style: none; margin-bottom: 16px; }
+.lst li {
+  font-size: 14px; color: var(--text); line-height: 1.6;
+  padding: 8px 0 8px 16px;
+  border-bottom: 1px solid var(--line);
+  position: relative; font-weight: 300;
+}
+.lst li:last-child { border-bottom: none; }
+.lst li::before {
+  content: '→'; position: absolute; left: 0;
+  color: var(--orange); font-size: 12px; top: 10px;
+}
+.lst li strong { color: var(--white); font-weight: 500; }
+
+/* ─── TABLE ─── */
+.tbl-wrap { overflow-x: auto; margin-bottom: 16px; -webkit-overflow-scrolling: touch; }
+.tbl {
+  width: 100%; border-collapse: collapse;
+  font-size: 13px; min-width: 420px;
+}
+.tbl th {
+  font-family: 'DM Mono', monospace; font-size: 9px; letter-spacing: .1em;
+  text-transform: uppercase; color: var(--orange);
+  background: var(--bg2); border-bottom: 1px solid var(--orange-bd);
+  padding: 10px 12px; text-align: left; font-weight: 400;
+}
+.tbl td {
+  padding: 10px 12px; color: var(--text);
+  border-bottom: 1px solid var(--line); vertical-align: top;
+  line-height: 1.55; font-weight: 300;
+}
+.tbl tr:last-child td { border-bottom: none; }
+.tbl tr:nth-child(even) td { background: rgba(255,255,255,0.02); }
+.tbl td strong { color: var(--white); font-weight: 500; display: block; margin-bottom: 2px; }
+.tbl td em { color: var(--muted); font-style: normal; font-size: 12px; display: block; }
+
+/* ─── DECISION CARDS ─── */
+.decision {
+  background: var(--card); border: 1px solid var(--line);
+  border-radius: 4px; margin-bottom: 10px; overflow: hidden;
+}
+.decision-hd {
+  background: var(--bg2); border-bottom: 1px solid var(--line);
+  padding: 10px 14px;
+  display: flex; align-items: baseline; gap: 10px;
+}
+.decision-n {
+  font-family: 'Syne', sans-serif; font-weight: 800;
+  font-size: 22px; color: var(--orange); line-height: 1; flex-shrink: 0;
+}
+.decision-title { font-weight: 500; font-size: 13px; color: var(--white); line-height: 1.35; }
+.decision-body { padding: 12px 14px; font-size: 14px; color: var(--text); line-height: 1.68; font-weight: 300; }
+
+/* ─── PVE TABLE ROWS ─── */
+.pve-row {
+  border-bottom: 1px solid var(--line); padding: 12px 0;
+}
+.pve-row:last-child { border-bottom: none; }
+.pve-pt { font-weight: 500; font-size: 13.5px; color: var(--white); margin-bottom: 5px; }
+.pve-impl { font-size: 13px; color: var(--text); line-height: 1.62; font-weight: 300; }
+
+/* ─── PERSONA CARDS ─── */
+.persona { background: var(--card); border: 1px solid var(--line); border-radius: 4px; margin-bottom: 14px; overflow: hidden; }
+.persona-hd {
+  background: var(--orange); padding: 10px 14px;
+  font-family: 'DM Mono', monospace; font-size: 10px;
+  color: var(--bg); letter-spacing: .08em; font-weight: 500;
+}
+.persona-lead { padding: 14px 14px 0; font-weight: 500; font-size: 14px; color: var(--white); line-height: 1.5; margin-bottom: 10px; }
+.persona-body { padding: 0 14px 14px; font-size: 14px; color: var(--text); line-height: 1.68; font-weight: 300; }
+.persona-sect { font-family: 'DM Mono', monospace; font-size: 9px; color: var(--orange); letter-spacing: .12em; text-transform: uppercase; margin: 12px 0 6px; }
+.persona-list { list-style: none; }
+.persona-list li { font-size: 13px; color: var(--text); padding: 5px 0 5px 14px; position: relative; border-bottom: 1px solid var(--line); font-weight: 300; line-height: 1.55; }
+.persona-list li:last-child { border-bottom: none; }
+.persona-list li::before { content: '·'; position: absolute; left: 0; color: var(--orange); font-size: 16px; top: 4px; }
+.persona-list li b { color: var(--white); font-weight: 500; }
+
+/* ─── PILAR CARD ─── */
+.pilar { border: 1px solid var(--line); border-radius: 4px; margin-bottom: 14px; overflow: hidden; }
+.pilar-hd {
+  background: var(--bg2); padding: 12px 14px;
+  border-bottom: 1px solid var(--orange-bd);
+  display: flex; align-items: center; gap: 12px;
+}
+.pilar-n {
+  font-family: 'Syne', sans-serif; font-weight: 800;
+  font-size: 28px; color: var(--orange); line-height: 1; flex-shrink: 0;
+}
+.pilar-info { flex: 1; }
+.pilar-titulo { font-weight: 500; font-size: 15px; color: var(--white); line-height: 1.2; }
+.pilar-sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
+.pilar-body { padding: 14px; font-size: 14px; color: var(--text); line-height: 1.7; font-weight: 300; }
+.pilar-body p { margin-bottom: 11px; }
+.pilar-body p:last-child { margin-bottom: 0; }
+.pilar-inner-label {
+  font-family: 'DM Mono', monospace; font-size: 9px; letter-spacing: .12em;
+  text-transform: uppercase; color: var(--orange);
+  margin: 14px 0 8px; padding-bottom: 5px;
+  border-bottom: 1px solid var(--orange-bd);
+}
+
+/* ─── BUDGET GRID ─── */
+.budget {
+  display: grid; grid-template-columns: repeat(3,1fr); gap: 7px; margin: 12px 0;
+}
+.bud-card {
+  background: var(--bg2); border: 1px solid var(--line);
+  border-radius: 4px; padding: 10px 8px; text-align: center;
+}
+.bud-mes { font-family: 'DM Mono', monospace; font-size: 9px; color: var(--orange); letter-spacing: .08em; margin-bottom: 4px; }
+.bud-val { font-family: 'Syne', sans-serif; font-weight: 800; font-size: 14px; color: var(--white); line-height: 1; margin-bottom: 3px; }
+.bud-det { font-size: 10px; color: var(--muted); line-height: 1.4; }
+
+/* ─── RIESGO CARD ─── */
+.riesgo { border: 1px solid var(--red-bd); border-radius: 4px; margin-bottom: 12px; overflow: hidden; }
+.riesgo-hd { background: var(--red-bg); padding: 10px 14px; border-bottom: 1px solid var(--red-bd); }
+.riesgo-tag { font-family: 'DM Mono', monospace; font-size: 9px; color: var(--red); letter-spacing: .1em; margin-bottom: 2px; }
+.riesgo-titulo { font-weight: 500; font-size: 13.5px; color: var(--white); }
+.riesgo-body { padding: 12px 14px; display: flex; flex-direction: column; gap: 12px; }
+.riesgo-part-lbl { font-family: 'DM Mono', monospace; font-size: 9px; letter-spacing: .1em; text-transform: uppercase; margin-bottom: 4px; }
+.riesgo-part-lbl.exp { color: var(--red); }
+.riesgo-part-lbl.mit { color: var(--orange); }
+.riesgo-text { font-size: 13.5px; color: var(--text); line-height: 1.65; font-weight: 300; }
+
+/* ─── MES BLOCK ─── */
+.mes { margin-bottom: 18px; }
+.mes-hd { background: var(--card); border-left: 3px solid var(--orange); padding: 10px 14px; margin-bottom: 10px; }
+.mes-titulo { font-family: 'DM Mono', monospace; font-size: 11px; color: var(--orange); letter-spacing: .07em; margin-bottom: 1px; }
+.mes-sub { font-size: 12px; color: var(--muted); }
+.mes-tbl { width: 100%; border-collapse: collapse; font-size: 13px; }
+.mes-tbl td { padding: 9px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+.mes-tbl tr:last-child td { border-bottom: none; }
+.mes-tbl .accion { color: var(--text); padding-right: 10px; font-weight: 300; line-height: 1.55; width: 55%; }
+.mes-tbl .resp { color: var(--muted); font-size: 12px; line-height: 1.5; font-weight: 300; }
+.mes-tbl .resp b { color: var(--orange); font-weight: 400; display: block; margin-bottom: 1px; font-size: 11px; }
+
+/* ─── EMBUDO ─── */
+.embudo-row {
+  display: flex; align-items: stretch; gap: 0;
+  border-bottom: 1px solid var(--line); padding: 10px 0;
+}
+.embudo-row:last-child { border-bottom: none; }
+.embudo-num {
+  font-family: 'Syne', sans-serif; font-weight: 800;
+  font-size: 20px; color: var(--orange); width: 28px; flex-shrink: 0; line-height: 1; padding-top: 2px;
+}
+.embudo-info { flex: 1; }
+.embudo-etapa { font-weight: 500; font-size: 13px; color: var(--white); line-height: 1.2; margin-bottom: 3px; }
+.embudo-metrica { font-size: 12.5px; color: var(--text); margin-bottom: 2px; }
+.embudo-senal { font-size: 11.5px; color: var(--red); }
+.embudo-resp { font-family: 'DM Mono', monospace; font-size: 9px; color: var(--muted); padding: 2px 8px; border: 1px solid var(--line); border-radius: 3px; align-self: flex-start; margin-top: 2px; flex-shrink: 0; white-space: nowrap; }
+
+/* ─── CRITERIO CIERRE ─── */
+.criterio-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 14px 0; }
+.criterio-card {
+  background: var(--card); border: 1px solid var(--orange-bd);
+  border-radius: 4px; padding: 16px 10px; text-align: center;
+}
+.criterio-n {
+  font-family: 'Syne', sans-serif; font-weight: 800;
+  font-size: 40px; color: var(--orange); line-height: 1; margin-bottom: 6px;
+}
+.criterio-desc { font-size: 12px; color: var(--muted); line-height: 1.5; }
+
+/* ─── CITA ─── */
+.cita {
+  background: var(--bg2); border-top: 3px solid var(--orange);
+  padding: 22px 18px; text-align: center; margin: 0 -18px;
+}
+.cita-txt { font-size: 16px; color: var(--white); font-style: italic; font-weight: 300; line-height: 1.55; margin-bottom: 10px; }
+.cita-aut { font-family: 'DM Mono', monospace; font-size: 10px; color: var(--orange); }
+
+/* ─── SEGMENTACIÓN NEGATIVA ─── */
+.seg-neg {
+  background: var(--red-bg); border: 1px solid var(--red-bd);
+  border-radius: 4px; padding: 12px 14px; margin-top: 16px;
+}
+.seg-neg-lbl { font-family: 'DM Mono', monospace; font-size: 9px; color: var(--red); letter-spacing: .1em; text-transform: uppercase; margin-bottom: 6px; }
+.seg-neg-txt { font-size: 13.5px; color: var(--text); line-height: 1.65; font-weight: 300; }
+
+/* ─── FOOTER ─── */
+.footer { padding: 28px 18px; text-align: center; border-top: 1px solid var(--line); }
+.footer-brand { font-weight: 500; font-size: 14px; margin-bottom: 4px; }
+.footer-brand b { color: var(--orange); font-weight: 500; }
+.footer-meta { font-family: 'DM Mono', monospace; font-size: 10px; color: var(--muted); }
+</style>
+</head>
+<body>
+
+<!-- TOPBAR -->
+<div class="topbar">
+  <div class="tb-brand">start<b>op</b> Consulting</div>
+  <div class="tb-right">SINERGIX<br>Canal Digital · Mar 2026</div>
+</div>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-tag">Entregable de Consultoría</div>
+  <h1>Estrategia del<br><span>Canal Digital</span></h1>
+  <div class="hero-sub">Cómo construir confianza antes de que Adrián aparezca.</div>
+  <div class="hero-stats">
+    <div class="hero-stat">
+      <div class="hero-stat-val">70–80%</div>
+      <div class="hero-stat-lbl">Tasa de cierre perfil correcto</div>
+    </div>
+    <div class="hero-stat">
+      <div class="hero-stat-val">50%</div>
+      <div class="hero-stat-lbl">Proyectos por recompra</div>
+    </div>
+    <div class="hero-stat">
+      <div class="hero-stat-val">20</div>
+      <div class="hero-stat-lbl">Proyectos anuales objetivo</div>
+    </div>
+  </div>
+</div>
+
+<!-- NAV -->
+<div class="nav">
+  <div class="nav-label">Contenido</div>
+  <div class="nav-pills">
+    <a class="nav-pill" href="#s1">1. Resumen</a>
+    <a class="nav-pill" href="#s2">2. Posicionamiento</a>
+    <a class="nav-pill" href="#s3">3. Buyer Personas</a>
+    <a class="nav-pill" href="#s4">4. Pilares</a>
+    <a class="nav-pill" href="#s5">5. Embudo</a>
+    <a class="nav-pill" href="#s6">6. Riesgos</a>
+    <a class="nav-pill" href="#s7">7. Hoja de Ruta</a>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     1 · RESUMEN EJECUTIVO
+══════════════════════════════════════════ -->
+<div class="section open" id="s1">
+  <div class="section-header" onclick="toggle(this)">
+    <div class="section-num">01 · Resumen Ejecutivo</div>
+    <div class="section-hd-row">
+      <div class="section-title">Las tres decisiones que definen todo lo que sigue</div>
+      <span class="section-chevron">▾</span>
+    </div>
+  </div>
+  <div class="section-body">
+    <div class="section-inner">
+
+      <div class="highlight">
+        Sinergix tiene una tasa de cierre del 70 al 80% cuando la conversación llega a Adrián con el perfil correcto, pero ese perfil llega hoy por canales pasivos que Adrián no controla ni puede escalar.
+      </div>
+
+      <div class="prose">
+        <p>El 50% del negocio proviene de recompra, el 30% de referencias directas entre directores de planta y el 20% restante de Google Ads. Esa distribución es la de una empresa que creció por calidad de ejecución, no por desarrollo comercial activo. La función del canal digital es asegurarse de que más prospectos del perfil correcto lleguen a descubrirla antes de que lo hagan los competidores.</p>
+        <p>El diagnóstico tiene tres datos que definen todo lo que sigue: el techo operativo de Roberto está en cuatro o cinco cotizaciones simultáneas, el ciclo de venta completo oscila entre dos y seis meses, y la meta declarada es veinte proyectos al año por encima de un millón de dólares por proyecto. Esos tres números no son compatibles entre sí sin cambios estructurales en el proceso comercial. La estrategia trabaja con esa realidad.</p>
+      </div>
+
+      <div class="blk-lbl">Las tres decisiones estratégicas centrales</div>
+
+      <div class="decision">
+        <div class="decision-hd">
+          <div class="decision-n">01</div>
+          <div class="decision-title">Meta → LinkedIn Ads: una decisión de perfil</div>
+        </div>
+        <div class="decision-body">La propuesta inicial contemplaba Meta y Google Ads con un presupuesto combinado de 25,000 pesos mensuales. Con el diagnóstico completo del perfil objetivo, esa combinación no se sostiene. Meta tiene el alcance pero no tiene el mecanismo para llegar a un director de planta de una subsidiaria americana en Monterrey en modo de evaluación de proveedores. LinkedIn sí. El comprador ideal activa su proceso de búsqueda en Google cuando tiene un problema concreto, y evalúa proveedores en LinkedIn cuando el proceso de selección ya está abierto.</div>
+      </div>
+
+      <div class="decision">
+        <div class="decision-hd">
+          <div class="decision-n">02</div>
+          <div class="decision-title">El sitio web como documento de calificación previa</div>
+        </div>
+        <div class="decision-body">El prospecto que llega al sitio ya sabe qué es un cuarto limpio; lo que está evaluando es si Sinergix tiene el nivel técnico, las certificaciones y la experiencia en su industria específica para justificar una conversación. El sitio tiene que responder esas tres preguntas en menos de dos minutos de lectura.</div>
+      </div>
+
+      <div class="decision">
+        <div class="decision-hd">
+          <div class="decision-n">03</div>
+          <div class="decision-title">Programa de referidos activo antes del primer peso de pauta</div>
+        </div>
+        <div class="decision-body">El 30% del negocio actual ya proviene de referencias pasivas entre directores de planta. Ese flujo existe porque los clientes confían en Sinergix lo suficiente para comprometer su propia reputación recomendándola. Convertir ese flujo pasivo en un mecanismo activo con un incentivo tangible multiplica el canal más rentable que Sinergix ya tiene.</div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     2 · POSICIONAMIENTO Y PVE
+══════════════════════════════════════════ -->
+<div class="section" id="s2">
+  <div class="section-header" onclick="toggle(this)">
+    <div class="section-num">02 · Posicionamiento y Propuesta de Valor</div>
+    <div class="section-hd-row">
+      <div class="section-title">El territorio que Sinergix debe defender</div>
+      <span class="section-chevron">▾</span>
+    </div>
+  </div>
+  <div class="section-body">
+    <div class="section-inner">
+
+      <div class="highlight">
+        Sinergix construye cuartos limpios donde un error tiene consecuencias operativas o clínicas reales, y esa es la única categoría de proyectos en la que su propuesta de valor es indestructible.
+      </div>
+
+      <div class="prose">
+        <p>Los proyectos del Hospital Zambrano y la Universidad de Nuevo León son la evidencia más directa de que Sinergix opera en entornos donde el margen de error es cero, y ese historial hace un trabajo comercial que ningún anuncio puede replicar. La decisión de posicionamiento es llevar ese historial al centro de cada touchpoint digital, no como lista de proyectos sino como criterio técnico.</p>
+        <p>El territorio que Sinergix debe defender es el de proveedor directo para empresas manufactureras con capital extranjero que necesitan un interlocutor técnico de alto nivel, en inglés cuando se requiere, con certificaciones verificables y con Adrián personalmente involucrado en cada proyecto. Ese territorio tiene fronteras precisas: cuando el interlocutor es una constructora que subcontrata, cuando el capital es de origen asiático con tendencia a fragmentar la obra, o cuando la solicitud es para cumplir una terna ya decidida, Sinergix sale del juego deliberadamente. <strong>El posicionamiento vale exactamente lo que cuesta esa selectividad.</strong></p>
+      </div>
+
+      <div class="blk-lbl">Los seis puntos de la propuesta de valor específica</div>
+
+      <div class="pve-row">
+        <div class="pve-pt">Adrián lidera cada proyecto personalmente</div>
+        <div class="pve-impl">La página web y los anuncios nombran a Adrián por nombre — no como fundador genérico, sino como el profesional técnico con quien el cliente va a trabajar directamente.</div>
+      </div>
+      <div class="pve-row">
+        <div class="pve-pt">Antecedente clínico verificable (Hospital Zambrano, UANL)</div>
+        <div class="pve-impl">Los casos de uso se presentan con industria, tipo de instalación y estándar aplicado. El prospecto de dispositivos médicos necesita ver que Sinergix ya ejecutó en ese nivel antes de invertir tiempo en una reunión.</div>
+      </div>
+      <div class="pve-row">
+        <div class="pve-pt">Certificaciones NEB e IST disponibles en inglés</div>
+        <div class="pve-impl">Las certificaciones se listan en la landing page como señales de calificación, no como pie de página. Son la respuesta directa a la desconfianza hacia proveedores mexicanos que el equipo identificó en sesión.</div>
+      </div>
+      <div class="pve-row">
+        <div class="pve-pt">Tasa de recompra del 50%</div>
+        <div class="pve-impl">Este dato no está en el sitio hoy. Debe estarlo. Una tasa de recompra del 50% en un servicio de ticket promedio de un millón de dólares comunicará lo que cien testimonios genéricos no pueden.</div>
+      </div>
+      <div class="pve-row">
+        <div class="pve-pt">Proceso de cotización con visita técnica presencial</div>
+        <div class="pve-impl">La landing page debe hacer explícito que el proceso inicia con una visita, no con un presupuesto a ciegas. Eso filtra prospectos que buscan precio rápido y atrae a quienes entienden que la visita es parte del servicio.</div>
+      </div>
+      <div class="pve-row">
+        <div class="pve-pt">Capacidad bilingüe y experiencia con capital extranjero</div>
+        <div class="pve-impl">La página web debe tener versión en inglés desde el lanzamiento, con casos que mencionen explícitamente la industria de los clientes de capital americano y europeo.</div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     3 · BUYER PERSONAS
+══════════════════════════════════════════ -->
+<div class="section" id="s3">
+  <div class="section-header" onclick="toggle(this)">
+    <div class="section-num">03 · Buyer Personas</div>
+    <div class="section-hd-row">
+      <div class="section-title">Dos perfiles, dos momentos de activación distintos</div>
+      <span class="section-chevron">▾</span>
+    </div>
+  </div>
+  <div class="section-body">
+    <div class="section-inner">
+
+      <div class="prose" style="margin-bottom:18px">
+        <p>Las dos personas que siguen son perfiles derivados de lo que Daniel, Diana y Adrián describieron en las sesiones de diagnóstico, con los momentos de activación reales que desencadenan la búsqueda de un proveedor de cuartos limpios.</p>
+      </div>
+
+      <div class="persona">
+        <div class="persona-hd">PERSONA 1 · EL DIRECTOR DE PLANTA DE EXPANSIÓN</div>
+        <div class="persona-lead">Esta persona ya opera cuartos limpios certificados y la demanda de sus clientes superó la capacidad de su instalación actual. Llega a Sinergix porque necesita expandir sin perder la certificación ISO vigente ni detener la producción.</div>
+        <div class="persona-body">
+          <p>El 50% de los proyectos proviene de clientes que regresan a ampliar. El perfil más rentable de Sinergix es alguien que ya sabe lo que cuesta construir mal un cuarto limpio. Su activación ocurre cuando el corporativo americano o europeo le instruye expandir línea de producción para el siguiente trimestre.</p>
+          <p>No llena formularios a las 9 de la mañana desde una oficina en Monterrey. Busca en Google desde el teléfono entre reuniones, o revisa LinkedIn un martes por la noche. El contenido que lo activa es técnico y específico: un artículo sobre errores más comunes en ampliaciones de cuartos limpios ISO 7, o un caso de proyecto donde se documentó la expansión sin paro productivo.</p>
+          <div class="persona-sect">Datos del perfil</div>
+          <ul class="persona-list">
+            <li><b>Cargo:</b> Director de Planta, Gerente de Manufactura o Gerente de Facilities</li>
+            <li><b>Industria:</b> dispositivos médicos, semiconductores, manufactura óptica</li>
+            <li><b>Capital:</b> americano, europeo o canadiense (subsidiaria en NL o franja fronteriza)</li>
+            <li><b>Tamaño:</b> establecida con 3 o más años de operación en México</li>
+            <li><b>Motivación:</b> cumplir instrucción de corporativo de expansión de capacidad productiva</li>
+            <li><b>Barrera:</b> desconfianza hacia proveedores mexicanos expresada por el corporativo extranjero</li>
+          </ul>
+          <div class="persona-sect">Momento de activación</div>
+          <ul class="persona-list">
+            <li>Instrucción de corporativo para expandir línea de producción en plazo definido</li>
+            <li>Auditoría de certificación ISO programada que requiere recertificación del ambiente</li>
+            <li>Falla en el cuarto limpio actual que genera presión operativa urgente</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="persona">
+        <div class="persona-hd">PERSONA 2 · EL GERENTE DE PRIMERA CONSTRUCCIÓN</div>
+        <div class="persona-lead">Esta persona tiene la visión de construir el primer cuarto limpio de su empresa para entrar a un mercado que lo requiere, y llega con conocimiento del proceso productivo pero sin experiencia previa en infraestructura de ambientes controlados.</div>
+        <div class="persona-body">
+          <p>El cliente que quiere producir alcoholes antibacteriales certificados por COFEPRIS y todavía cree que puede construir un cuarto limpio dentro de una casa habitación. El trabajo del canal digital con este perfil es doble: educarlo antes de que llegue a Oscar, y filtrarlo desde el formulario si su presupuesto hace el proyecto inviable para Sinergix.</p>
+          <p>Activa en Google con búsquedas del tipo 'qué necesito para construir un cuarto limpio COFEPRIS' o 'cuarto limpio ISO 7 costo México'. El contenido que lo convierte en un lead calificado es aquel que le explica el proceso de especificación técnica y lo hace consciente de que necesita un proveedor especializado, no un contratista general.</p>
+          <div class="persona-sect">Datos del perfil</div>
+          <ul class="persona-list">
+            <li><b>Cargo:</b> Gerente de Operaciones, Director General de empresa mediana o dueño directo</li>
+            <li><b>Industria:</b> manufactura de dispositivos médicos pequeños, farmacéutica naciente, biotecnología</li>
+            <li><b>Capital:</b> frecuentemente mexicano o con socio extranjero en etapa de crecimiento</li>
+            <li><b>Motivación:</b> cumplir requisito regulatorio (COFEPRIS, FDA, ISO 13485) para acceder a nuevo mercado</li>
+            <li><b>Barrera:</b> no sabe cuánto cuesta ni cuánto tarda; subestima la complejidad técnica</li>
+          </ul>
+          <div class="persona-sect">Momento de activación</div>
+          <ul class="persona-list">
+            <li>Rechazo en auditoría de COFEPRIS o FDA por condiciones de manufactura insuficientes</li>
+            <li>Contrato nuevo de cliente que exige manufactura certificada como condición de compra</li>
+            <li>Decisión estratégica de entrar al mercado de dispositivos médicos o farmacéutica de alta pureza</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="seg-neg">
+        <div class="seg-neg-lbl">Criterio de segmentación negativa</div>
+        <div class="seg-neg-txt">Los anuncios de Google y LinkedIn deben incluir audiencias de exclusión explícitas: empresas constructoras, capital de origen asiático, y términos de búsqueda relacionados con licitaciones públicas o terna de cotización. Un lead mal segmentado no es neutral: consume tiempo de Oscar y de Roberto que debió invertirse en un prospecto real.</div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     4 · ESTRATEGIA POR PILAR
+══════════════════════════════════════════ -->
+<div class="section" id="s4">
+  <div class="section-header" onclick="toggle(this)">
+    <div class="section-num">04 · Estrategia por Pilar</div>
+    <div class="section-hd-row">
+      <div class="section-title">Cinco pilares interdependientes</div>
+      <span class="section-chevron">▾</span>
+    </div>
+  </div>
+  <div class="section-body">
+    <div class="section-inner">
+
+      <div class="prose" style="margin-bottom:18px">
+        <p>El canal digital de Sinergix se construye sobre cinco pilares interdependientes. Ninguno funciona de forma aislada: la pauta lleva tráfico calificado al sitio, el sitio convierte visitantes en leads, el contenido construye confianza durante el ciclo largo, el CRM asegura que ningún lead calificado se enfríe sin atención, y el programa de referidos amplifica el canal de adquisición más rentable que Sinergix ya tiene.</p>
+      </div>
+
+      <!-- PILAR 1 -->
+      <div class="pilar">
+        <div class="pilar-hd">
+          <div class="pilar-n">1</div>
+          <div class="pilar-info">
+            <div class="pilar-titulo">Pauta Digital</div>
+            <div class="pilar-sub">Google Search + LinkedIn Ads</div>
+          </div>
+        </div>
+        <div class="pilar-body">
+
+          <div class="budget">
+            <div class="bud-card">
+              <div class="bud-mes">MES 1</div>
+              <div class="bud-val">$25,000</div>
+              <div class="bud-det">Solo Google · LinkedIn orgánico</div>
+            </div>
+            <div class="bud-card">
+              <div class="bud-mes">MES 2</div>
+              <div class="bud-val">$30,000</div>
+              <div class="bud-det">$20k Google + $10k LinkedIn</div>
+            </div>
+            <div class="bud-card">
+              <div class="bud-mes">MES 3</div>
+              <div class="bud-val">$30,000</div>
+              <div class="bud-det">$15k Google + $15k LinkedIn</div>
+            </div>
+          </div>
+
+          <p>Adrián confirmó que Google Ads ya genera aproximadamente el 20% de los proyectos actuales con una inversión de 8,000 pesos mensuales. Eso valida el canal pero también evidencia una subinversión significativa para el objetivo de veinte proyectos anuales.</p>
+          <p>En el mes uno, Google Ads arranca con 25,000 pesos mensuales en keywords de alta especificidad como 'cuartos limpios ISO Monterrey', 'clean room certificado dispositivos médicos' y 'construcción cuarto limpio COFEPRIS'. LinkedIn opera en modo orgánico durante este mes: Startop produce el contenido para que el perfil de la empresa tenga artículos, casos y presencia activa antes de que el primer anuncio se active. Un perfil de LinkedIn sin contenido que lanza pauta genera desconfianza en el perfil objetivo.</p>
+          <p>En el mes dos el presupuesto total sube a 30,000 pesos: 20,000 en Google Ads y 10,000 en LinkedIn Ads. El incremento se justifica porque activa un segundo canal con lógica complementaria — Google captura al prospecto que ya busca un proveedor, LinkedIn construye presencia frente al perfil que todavía no activó la búsqueda pero es exactamente el comprador ideal.</p>
+          <p>En el mes tres la distribución se ajusta dentro del mismo techo de 30,000 pesos: 15,000 en Google y 15,000 en LinkedIn. El razonamiento es de rendimiento marginal: Google Search con keywords tan específicas tiene un volumen de búsqueda mensual limitado; LinkedIn tiene un universo de perfiles que aún no ha sido expuesto al mensaje de Sinergix.</p>
+
+          <div class="pilar-inner-label">Estructura de campañas en Google</div>
+          <ul class="lst">
+            <li><strong>Campaña 1 — Cuartos Limpios:</strong> keywords de intención directa con match exact y phrase. <em>Objetivo: formulario completado.</em></li>
+            <li><strong>Campaña 2 — Industria Específica:</strong> segmentación por industria con copies en español e inglés. <em>Objetivo: visita a página de casos de proyecto.</em></li>
+            <li><strong>Campaña 3 — Remarketing:</strong> usuarios que visitaron el sitio por más de 60 segundos y no completaron formulario. <em>Objetivo: segunda visita y formulario.</em></li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- PILAR 2 -->
+      <div class="pilar">
+        <div class="pilar-hd">
+          <div class="pilar-n">2</div>
+          <div class="pilar-info">
+            <div class="pilar-titulo">Sitio Web y Landing Page</div>
+            <div class="pilar-sub">Un sitio que califica al prospecto antes de que llegue a Oscar</div>
+          </div>
+        </div>
+        <div class="pilar-body">
+          <p>El sitio web de Sinergix tiene que resolver en menos de dos minutos las tres preguntas que un director de planta de capital americano se hace antes de contactar a cualquier proveedor: ¿han construido en mi industria? ¿tienen las certificaciones que mi corporativo va a exigir? ¿hay una persona con nombre y trayectoria detrás de esta empresa?</p>
+          <p>Adrián reconoció en sesión que el sitio actual 'le falta algo más de profesionalismo'. El problema específico no es estético sino funcional: un sitio que no responde esas tres preguntas en la primera pantalla obliga al prospecto a navegar para encontrar lo que necesita, y en B2B industrial ese prospecto no navega — cierra la pestaña.</p>
+
+          <div class="pilar-inner-label">Arquitectura del sitio</div>
+          <ul class="lst">
+            <li><strong>Hero:</strong> nombre de Adrián, cargo real y una línea sobre el proyecto más emblemático. Botón de contacto visible sin scroll.</li>
+            <li><strong>Proyectos:</strong> fichas con industria, clasificación ISO aplicada, estándar regulatorio cumplido y tiempo de ejecución. Mínimo cinco proyectos documentados al lanzamiento.</li>
+            <li><strong>Certificaciones:</strong> NEB e IST con número de certificado y vigencia. Descargable en PDF para prospectos que necesitan presentar el documento al corporativo.</li>
+            <li><strong>Proceso:</strong> diagrama visual desde la visita técnica hasta la certificación final. Explícito que el proceso inicia con visita presencial de Adrián.</li>
+            <li><strong>Contenido técnico:</strong> blog vinculado al pilar de contenido. Mínimo cuatro artículos publicados al lanzamiento.</li>
+            <li><strong>Contacto:</strong> formulario de cinco campos (nombre, cargo, empresa, tipo de proyecto, teléfono) con selección de horario preferido para llamada.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- PILAR 3 -->
+      <div class="pilar">
+        <div class="pilar-hd">
+          <div class="pilar-n">3</div>
+          <div class="pilar-info">
+            <div class="pilar-titulo">Contenido Técnico</div>
+            <div class="pilar-sub">Artículos que construyen criterio durante el ciclo de evaluación</div>
+          </div>
+        </div>
+        <div class="pilar-body">
+          <p>El contenido de Sinergix tiene que demostrar criterio técnico sobre los problemas reales de las plantas que construyen o amplían cuartos limpios, porque ese criterio es lo que convierte al prospecto en un interlocutor preparado para la primera reunión con Adrián.</p>
+          <p>Los primeros cuatro artículos del blog se publican antes del lanzamiento del sitio, no después. El ciclo de venta de dos a seis meses significa que un prospecto que llega al sitio hoy puede estar tomando la decisión de contratar en cuatro meses. Un blog con cuatro artículos técnicos desde el día uno comunica que hay un equipo que trabaja.</p>
+
+          <div class="pilar-inner-label">Calendario de contenido — Primeros 90 días</div>
+          <ul class="lst">
+            <li><strong>Artículo 1:</strong> 'Qué verifica un auditor de COFEPRIS en un cuarto limpio antes de certificarlo' — activa al prospecto de primera construcción.</li>
+            <li><strong>Artículo 2:</strong> 'Cómo ampliar un cuarto limpio ISO 7 sin perder la certificación vigente' — activa al director de planta de expansión.</li>
+            <li><strong>Artículo 3:</strong> 'Diferencias técnicas entre clasificación ISO 5, 7 y 8 para manufactura de dispositivos médicos' — educativo y de alto valor para SEO.</li>
+            <li><strong>Artículo 4:</strong> 'Por qué el tiempo de ejecución de un cuarto limpio depende de la visita técnica previa, no del presupuesto' — prepara al prospecto para el proceso comercial de Sinergix.</li>
+            <li><strong>Artículo 5 (mes 2):</strong> caso de proyecto documentado con industria, tipo de instalación, clasificación ISO, duración y resultado verificable.</li>
+            <li><strong>Artículo 6 (mes 3):</strong> caso de proyecto en inglés — primer contenido orientado específicamente a prospectos de capital americano o europeo.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- PILAR 4 -->
+      <div class="pilar">
+        <div class="pilar-hd">
+          <div class="pilar-n">4</div>
+          <div class="pilar-info">
+            <div class="pilar-titulo">CRM y Nurturing</div>
+            <div class="pilar-sub">Ningún lead calificado se enfría durante el ciclo largo</div>
+          </div>
+        </div>
+        <div class="pilar-body">
+          <p>Entre el primer contacto y la firma de contrato pasan entre dos y seis meses, y en ese período la mayoría de los prospectos están evaluando simultáneamente a dos o tres proveedores. El lead que recibe comunicación técnica relevante durante esa espera llega a la decisión final con la referencia de Sinergix fresca.</p>
+          <p>El CRM resuelve la visibilidad compartida que Diana solicitó en sesión: Oscar como agente principal, su suplente como agente secundario, y Diana con acceso de supervisión para monitorear tiempos de respuesta y estado de cada conversación. La configuración técnica no requiere automatización de mensajes; la decisión de Adrián de no usar chatbots se respeta completamente.</p>
+          <p>La secuencia de nurturing por correo se activa para leads que Oscar calificó pero que aún no tienen fecha de visita técnica confirmada: el primer correo envía un artículo técnico relevante, el segundo comparte el caso de proyecto más cercano al tipo de instalación descrita, y el tercero es un mensaje directo de Adrián ofreciendo una llamada de quince minutos sin agenda comercial.</p>
+
+          <div class="pilar-inner-label">Stack CRM</div>
+          <ul class="lst">
+            <li><strong>HubSpot CRM:</strong> registro de leads, historial de interacciones, seguimiento de pipeline por etapa. Se conecta con Klaviyo vía integración nativa.</li>
+            <li><strong>Klaviyo:</strong> secuencia de nurturing de tres correos para leads calificados sin fecha de visita. Automatización simple de trigger por tiempo.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- PILAR 5 -->
+      <div class="pilar">
+        <div class="pilar-hd">
+          <div class="pilar-n">5</div>
+          <div class="pilar-info">
+            <div class="pilar-titulo">Programa de Referidos</div>
+            <div class="pilar-sub">Activar el canal más rentable que Sinergix ya tiene pero no gestiona</div>
+          </div>
+        </div>
+        <div class="pilar-body">
+          <p>El 30% del negocio actual de Sinergix llega porque un director de planta le recomienda Sinergix a otro, y ese canal funciona sin ningún mecanismo formal ni incentivo tangible. La activación del programa ocurre en el mes uno, antes de la pauta, porque requiere únicamente una comunicación directa de Adrián a los veinte o treinta clientes más cercanos — mensaje de WhatsApp personalizado, no un correo masivo de marketing.</p>
+
+          <div class="pilar-inner-label">Estructura del programa</div>
+          <ul class="lst">
+            <li><strong>Incentivo:</strong> visita de mantenimiento preventivo de Micronix sin costo para el cliente que refiere, activado cuando el referido completa la visita técnica con Adrián.</li>
+            <li><strong>Activación:</strong> mensaje personalizado de Adrián a clientes activos con más de un proyecto completado, en el mes uno del plan.</li>
+            <li><strong>Seguimiento:</strong> Oscar gestiona el registro de referidos en HubSpot, vinculando el lead nuevo al cliente que refirió para asegurar la entrega del incentivo.</li>
+            <li><strong>Expansión en mes 3:</strong> si el programa genera tres o más referidos convertidos en visita técnica, se extiende a clientes con un solo proyecto completado.</li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     5 · EMBUDO COMERCIAL
+══════════════════════════════════════════ -->
+<div class="section" id="s5">
+  <div class="section-header" onclick="toggle(this)">
+    <div class="section-num">05 · Embudo Comercial y Métricas</div>
+    <div class="section-hd-row">
+      <div class="section-title">Lo que se mide y dónde se mide</div>
+      <span class="section-chevron">▾</span>
+    </div>
+  </div>
+  <div class="section-body">
+    <div class="section-inner">
+
+      <div class="highlight">
+        El éxito del canal digital de Sinergix en los primeros noventa días se mide por un solo número: cuántas conversaciones calificadas llegaron a Adrián que no habrían llegado sin el canal.
+      </div>
+
+      <div class="prose" style="margin-bottom:18px">
+        <p>El embudo tiene seis etapas. Las tres primeras son responsabilidad del canal digital; las tres siguientes son responsabilidad del equipo comercial. La calidad de las primeras tres determina directamente la productividad de las últimas tres. Una pauta bien segmentada que lleva prospectos incorrectos al formulario no genera leads — genera tiempo perdido de Oscar.</p>
+      </div>
+
+      <div class="embudo-row">
+        <div class="embudo-num">1</div>
+        <div class="embudo-info">
+          <div class="embudo-etapa">Visibilidad calificada</div>
+          <div class="embudo-metrica">CTR por segmento objetivo</div>
+          <div class="embudo-senal">⚠ CTR alto con leads de perfil incorrecto</div>
+        </div>
+        <div class="embudo-resp">Canal Digital</div>
+      </div>
+      <div class="embudo-row">
+        <div class="embudo-num">2</div>
+        <div class="embudo-info">
+          <div class="embudo-etapa">Convicción previa</div>
+          <div class="embudo-metrica">Tiempo promedio en sitio y páginas/sesión</div>
+          <div class="embudo-senal">⚠ Tiempo menor a 60 seg en landing = mensaje equivocado</div>
+        </div>
+        <div class="embudo-resp">Canal Digital</div>
+      </div>
+      <div class="embudo-row">
+        <div class="embudo-num">3</div>
+        <div class="embudo-info">
+          <div class="embudo-etapa">Primer contacto</div>
+          <div class="embudo-metrica">% formularios completados vs visitas</div>
+          <div class="embudo-senal">⚠ Tasa menor a 2% = fricción en formulario o landing</div>
+        </div>
+        <div class="embudo-resp">Canal Digital</div>
+      </div>
+      <div class="embudo-row" style="background:var(--orange-bg); margin:0 -18px; padding:10px 18px; border-top:1px solid var(--orange-bd); border-bottom:1px solid var(--orange-bd);">
+        <div class="embudo-num">4</div>
+        <div class="embudo-info">
+          <div class="embudo-etapa" style="color:var(--orange)">Calificación ★ Métrica central</div>
+          <div class="embudo-metrica">% leads que pasan a Adrián</div>
+          <div class="embudo-senal">⚠ Descalificación >70% = segmentación fallida</div>
+        </div>
+        <div class="embudo-resp" style="border-color:var(--orange-bd); color:var(--orange)">Oscar</div>
+      </div>
+      <div class="embudo-row">
+        <div class="embudo-num">5</div>
+        <div class="embudo-info">
+          <div class="embudo-etapa">Visita técnica</div>
+          <div class="embudo-metrica">% visitas que generan cotización formal</div>
+          <div class="embudo-senal">⚠ Tasa menor al 60% = perfil incorrecto llega a Adrián</div>
+        </div>
+        <div class="embudo-resp">Adrián</div>
+      </div>
+      <div class="embudo-row">
+        <div class="embudo-num">6</div>
+        <div class="embudo-info">
+          <div class="embudo-etapa">Cierre</div>
+          <div class="embudo-metrica">Proyectos cerrados por cohorte 90 días</div>
+          <div class="embudo-senal">⚠ Se evalúa a 180 días del primer contacto — no a 30</div>
+        </div>
+        <div class="embudo-resp">Adrián</div>
+      </div>
+
+      <div class="prose" style="margin-top:18px">
+        <p>La métrica de cierre se evalúa en cohortes de noventa días porque el ciclo de venta de dos a seis meses hace imposible medir conversión real en tiempo real. Un lead que entró en el mes uno puede cerrar en el mes cuatro o cinco. Evaluar el canal en el mes uno solo con cierres garantiza una conclusión equivocada.</p>
+        <p>Si en el mes uno el canal genera entre tres y cinco conversaciones calificadas que llegan a Adrián con el perfil de director o gerente de planta en industria de manufactura controlada, el sistema funciona. Si ese número es cero o si los perfiles son de constructoras o empresas de capital asiático, el problema está en la segmentación de pauta, no en el presupuesto.</p>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     6 · RIESGOS OPERATIVOS
+══════════════════════════════════════════ -->
+<div class="section" id="s6">
+  <div class="section-header" onclick="toggle(this)">
+    <div class="section-num">06 · Riesgos Operativos</div>
+    <div class="section-hd-row">
+      <div class="section-title">Tres riesgos que no dependen del canal — dependen de la capacidad interna</div>
+      <span class="section-chevron">▾</span>
+    </div>
+  </div>
+  <div class="section-body">
+    <div class="section-inner">
+
+      <div class="prose" style="margin-bottom:18px">
+        <p>El canal digital de Sinergix tiene dos riesgos estructurales que no dependen de la ejecución del canal sino de la capacidad operativa interna. Nombrarlos con claridad antes del lanzamiento permite mitigarlos antes de que se conviertan en problemas visibles para el cliente.</p>
+      </div>
+
+      <div class="riesgo">
+        <div class="riesgo-hd">
+          <div class="riesgo-tag">RIESGO 01</div>
+          <div class="riesgo-titulo">Cuello de botella de Roberto</div>
+        </div>
+        <div class="riesgo-body">
+          <div>
+            <div class="riesgo-part-lbl exp">Exposición</div>
+            <div class="riesgo-text">Roberto maneja cuatro o cinco cotizaciones simultáneas. También es gerente de operaciones de los proyectos en curso. Si el canal digital genera ocho o diez oportunidades en etapa de cotización al mismo tiempo, Roberto no puede atenderlas todas sin comprometer la calidad de las cotizaciones activas o el seguimiento de los proyectos en ejecución.</div>
+          </div>
+          <div>
+            <div class="riesgo-part-lbl mit">Mitigación</div>
+            <div class="riesgo-text">Establecer un límite de cotizaciones simultáneas activas como indicador de control del canal. Cuando el backlog de Roberto supere cuatro oportunidades en etapa de cotización, se reduce el presupuesto de pauta en un 50% temporalmente. Este mecanismo se define antes del lanzamiento y se revisa mensualmente. La alternativa de contratar un segundo perfil tipo Roberto es una decisión de mediano plazo que Adrián debe evaluar si la meta de veinte proyectos anuales se mantiene como objetivo real.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="riesgo">
+        <div class="riesgo-hd">
+          <div class="riesgo-tag">RIESGO 02</div>
+          <div class="riesgo-titulo">Desgaste de Adrián como filtro único del canal</div>
+        </div>
+        <div class="riesgo-body">
+          <div>
+            <div class="riesgo-part-lbl exp">Exposición</div>
+            <div class="riesgo-text">Adrián es el único interlocutor válido para los clientes de alto valor y el criterio de calificación definitivo para cada oportunidad. Si el canal genera más conversaciones de las que Adrián puede atender con el nivel de atención que su posicionamiento requiere, el riesgo es que Adrián empiece a filtrar rápido en lugar de filtrar bien, perdiendo proyectos viables por falta de tiempo.</div>
+          </div>
+          <div>
+            <div class="riesgo-part-lbl mit">Mitigación</div>
+            <div class="riesgo-text">El filtro de Oscar antes de Adrián es la mitigación principal. La calidad del briefing que Oscar prepara para cada oportunidad determina cuánto tiempo necesita Adrián para tomar la decisión de avanzar o no. Un briefing estructurado con industria, tipo de proyecto, tamaño estimado, nombre del interlocutor y señales de calificación reduce el tiempo de decisión de Adrián de quince minutos a tres. HubSpot con la plantilla de briefing estandarizada desde el mes uno.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="riesgo">
+        <div class="riesgo-hd">
+          <div class="riesgo-tag">RIESGO 03</div>
+          <div class="riesgo-titulo">Ciclo largo sin comunicación intermedia</div>
+        </div>
+        <div class="riesgo-body">
+          <div>
+            <div class="riesgo-part-lbl exp">Exposición</div>
+            <div class="riesgo-text">Un prospecto que llega en el mes uno, tiene la visita en el mes dos y no recibe comunicación entre el mes dos y el mes cuatro cuando termina el proceso de autorización interna, tiene alta probabilidad de haber contactado a otro proveedor durante esa espera. Sinergix tiene una tasa de conversión del 70–80% cuando la conversación llega a Adrián, pero esa tasa asume que el prospecto sigue pensando en Sinergix cuando llega el momento de decidir.</div>
+          </div>
+          <div>
+            <div class="riesgo-part-lbl mit">Mitigación</div>
+            <div class="riesgo-text">La secuencia de nurturing por correo del Pilar 4 cubre exactamente ese gap. El requisito operativo es que Oscar registre en HubSpot la fecha estimada de decisión del prospecto al momento de la visita técnica, para que la secuencia se active con el timing correcto. Sin ese registro, la secuencia no puede activarse en el momento relevante.</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     7 · HOJA DE RUTA 90 DÍAS
+══════════════════════════════════════════ -->
+<div class="section" id="s7">
+  <div class="section-header" onclick="toggle(this)">
+    <div class="section-num">07 · Hoja de Ruta</div>
+    <div class="section-hd-row">
+      <div class="section-title">Primeros 90 días</div>
+      <span class="section-chevron">▾</span>
+    </div>
+  </div>
+  <div class="section-body">
+    <div class="section-inner">
+
+      <div class="highlight">
+        Los primeros noventa días tienen un único objetivo de validación: demostrar que el canal digital puede llevar prospectos del perfil correcto a una conversación con Adrián a un costo razonable por oportunidad calificada.
+      </div>
+
+      <div class="prose" style="margin-bottom:18px">
+        <p>El plan se divide en tres meses con prioridades distintas. El mes uno construye los cimientos sin gastar un peso en pauta. El mes dos lanza pauta con el sitio publicado y los sistemas de gestión operativos. El mes tres optimiza con datos reales y prepara el sistema para escalar.</p>
+      </div>
+
+      <!-- MES 1 -->
+      <div class="mes">
+        <div class="mes-hd">
+          <div class="mes-titulo">MES 1 · BASE ESTRATÉGICA — SEMANAS 1 A 4</div>
+          <div class="mes-sub">Sin gastar un peso en pauta</div>
+        </div>
+        <table class="mes-tbl">
+          <tr>
+            <td class="accion">Activar programa de referidos con mensaje personalizado de Adrián a 20–30 clientes activos</td>
+            <td class="resp"><b>Adrián</b>Al menos 3 respuestas con referido potencial identificado en 7 días</td>
+          </tr>
+          <tr>
+            <td class="accion">Briefing de sitio web entregado a equipo de desarrollo (Webflow)</td>
+            <td class="resp"><b>Startop Consulting</b>Documento aprobado por Adrián</td>
+          </tr>
+          <tr>
+            <td class="accion">Cuatro artículos técnicos escritos y listos para publicar con el sitio</td>
+            <td class="resp"><b>Diana + Startop</b>Revisados técnicamente por Adrián o Roberto</td>
+          </tr>
+          <tr>
+            <td class="accion">HubSpot CRM activado con etiquetas de pipeline</td>
+            <td class="resp"><b>Startop + Oscar</b>Oscar puede gestionar un lead de prueba completo sin asistencia</td>
+          </tr>
+          <tr>
+            <td class="accion">Plantilla de briefing de calificación estandarizada en HubSpot</td>
+            <td class="resp"><b>Startop</b>Aprobada por Oscar y revisada con un caso real de sesión anterior</td>
+          </tr>
+          <tr>
+            <td class="accion">Estructura de campañas Google Ads creada pero en pausa — lista para lanzar en mes 2</td>
+            <td class="resp"><b>Startop Performance</b>Revisada y aprobada por Adrián antes de activar</td>
+          </tr>
+          <tr>
+            <td class="accion">LinkedIn orgánico: Startop produce 4 posts técnicos y 1 caso de proyecto para el perfil de empresa</td>
+            <td class="resp"><b>Startop (servicio adicional)</b>Perfil con contenido activo antes del fin del mes 1. Sin pauta hasta mes 2</td>
+          </tr>
+        </table>
+      </div>
+
+      <!-- MES 2 -->
+      <div class="mes">
+        <div class="mes-hd">
+          <div class="mes-titulo">MES 2 · LANZAMIENTO — SEMANAS 5 A 8</div>
+          <div class="mes-sub">$30,000 MXN total · $20k Google + $10k LinkedIn</div>
+        </div>
+        <table class="mes-tbl">
+          <tr>
+            <td class="accion">Sitio web publicado con 4 artículos, proyectos documentados y formulario activo</td>
+            <td class="resp"><b>Equipo web + Startop</b>Adrián aprueba el sitio antes de activar pauta</td>
+          </tr>
+          <tr>
+            <td class="accion">Google Ads activado: Campaña 1 (cuartos limpios) y Campaña 3 (remarketing)</td>
+            <td class="resp"><b>Startop Performance</b>Presupuesto de 20,000 MXN/mes. Primer reporte en semana 7</td>
+          </tr>
+          <tr>
+            <td class="accion">LinkedIn Ads activado con artículos del mes 1 como unidad creativa</td>
+            <td class="resp"><b>Startop Performance</b>Presupuesto de 10,000 MXN/mes. Segmentación: Plant Manager + Manufacturing Director</td>
+          </tr>
+          <tr>
+            <td class="accion">Primer reporte de canal digital: leads generados, perfil, tiempo de respuesta de Oscar, estado en pipeline</td>
+            <td class="resp"><b>Startop</b>Presentado a Adrián y Diana en semana 8</td>
+          </tr>
+          <tr>
+            <td class="accion">Revisión del programa de referidos: cuántos referidos generó el mensaje del mes 1</td>
+            <td class="resp"><b>Startop + Adrián</b>Si hay 0 referidos, rediseñar el mensaje antes de mes 3</td>
+          </tr>
+          <tr>
+            <td class="accion">Publicar artículo 5 (caso de proyecto documentado)</td>
+            <td class="resp"><b>Diana</b>Publicado en semana 6. Keywords: industria + cuarto limpio + localización</td>
+          </tr>
+          <tr>
+            <td class="accion">Activar secuencia de nurturing en Klaviyo para leads que completaron visita técnica sin fecha de cierre</td>
+            <td class="resp"><b>Startop</b>Primer correo enviado dentro de 72 horas de la visita técnica</td>
+          </tr>
+        </table>
+      </div>
+
+      <!-- MES 3 -->
+      <div class="mes">
+        <div class="mes-hd">
+          <div class="mes-titulo">MES 3 · OPTIMIZACIÓN — SEMANAS 9 A 12</div>
+          <div class="mes-sub">$30,000 MXN · Redistribución $15k Google + $15k LinkedIn</div>
+        </div>
+        <table class="mes-tbl">
+          <tr>
+            <td class="accion">Ajuste de distribución (semana 10–11): $15,000 Google Ads + $15,000 LinkedIn Ads = $30,000 MXN total</td>
+            <td class="resp"><b>Startop Performance</b>LinkedIn recibe presupuesto incremental por mayor universo de perfiles vs. volumen acotado de Google</td>
+          </tr>
+          <tr>
+            <td class="accion">Activar Campaña 2 de Google (industria específica) con copies en inglés y español</td>
+            <td class="resp"><b>Startop Performance</b>Activar si CTR de Campaña 1 supera 3% en las primeras 3 semanas</td>
+          </tr>
+          <tr>
+            <td class="accion">Publicar artículo 6 (caso de proyecto en inglés)</td>
+            <td class="resp"><b>Diana + Roberto</b>Revisión técnica de Roberto obligatoria antes de publicar</td>
+          </tr>
+          <tr>
+            <td class="accion">Segunda reunión de revisión de canal: ajuste de segmentación basado en perfil de leads reales</td>
+            <td class="resp"><b>Startop + Adrián</b>Decisión documentada sobre si ampliar o mantener presupuesto de pauta</td>
+          </tr>
+          <tr>
+            <td class="accion">Evaluar backlog de Roberto: si hay más de 4 cotizaciones activas, reducir pauta temporalmente</td>
+            <td class="resp"><b>Startop + Roberto</b>Verificar en semana 10 y 12</td>
+          </tr>
+          <tr>
+            <td class="accion">Extensión de programa de referidos a clientes con un solo proyecto si los resultados del mes 2 son positivos</td>
+            <td class="resp"><b>Oscar + Adrián</b>Al menos 2 referidos convertidos en visita técnica como condición de extensión</td>
+          </tr>
+        </table>
+      </div>
+
+      <!-- CRITERIO DE ÉXITO -->
+      <div class="blk-lbl">Criterio de éxito a 90 días</div>
+      <div class="criterio-grid">
+        <div class="criterio-card">
+          <div class="criterio-n">8</div>
+          <div class="criterio-desc">conversaciones calificadas llegaron a Adrián</div>
+        </div>
+        <div class="criterio-card">
+          <div class="criterio-n">4</div>
+          <div class="criterio-desc">de ellas avanzaron a visita técnica</div>
+        </div>
+      </div>
+      <div class="prose">
+        <p>Si esas métricas se cumplen, el sistema está validado y el mes cuatro prepara el escalamiento. Si no se cumplen, el punto de falla está en la segmentación de pauta o en el proceso de calificación de Oscar, y ese diagnóstico debe hacerse antes de aumentar el presupuesto.</p>
+      </div>
+
+      <!-- CITA CIERRE -->
+      <div class="cita" style="margin-top:24px">
+        <div class="cita-txt">"Nos contratan para quitarles problemas,<br>no para dejar un problema."</div>
+        <div class="cita-aut">— Adrián Salinas, Fundador de Sinergix</div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<div class="footer">
+  <div class="footer-brand">start<b>op</b> Consulting</div>
+  <div class="footer-meta">Sinergix · Estrategia del Canal Digital · Marzo 2026</div>
+</div>
+
+<script>
+function toggle(header) {
+  header.closest('.section').classList.toggle('open');
+}
+document.querySelectorAll('.nav-pill').forEach(pill => {
+  pill.addEventListener('click', function(e) {
+    e.preventDefault();
+    const target = document.querySelector(this.getAttribute('href'));
+    if (!target) return;
+    if (!target.classList.contains('open')) target.classList.add('open');
+    setTimeout(() => target.scrollIntoView({ behavior: 'smooth', block: 'start' }), 50);
+  });
+});
+</script>
+</body>
+</html>
